@@ -1,4 +1,4 @@
-# 梧桐之下 · Beneath the Plane Trees
+﻿# 梧桐之下 · Beneath the Plane Trees
 
 郑栩宁 · Xuning　[个人主页](https://xnzheng.cv/) · [LINUX DO](https://linux.do/u/zxn_091651/summary)
 
@@ -15,7 +15,7 @@
 
 ## 下载
 
-[完整离线包](https://github.com/zxn091651/seu-spl/releases/download/campus-v1/offline.zip) 解压后双击 `index.html`。下载页另有[制作源码](https://zxn091651.github.io/seu-spl/downloads/source.zip)、[校验清单](https://zxn091651.github.io/seu-spl/downloads/sha256.txt)和[单独影片](https://github.com/zxn091651/seu-spl/releases/tag/autumn-film-v2)。
+[完整离线包](https://github.com/zxn091651/seu-spl/releases/download/campus-v2/offline.zip) 解压后双击 `index.html`。下载页另有[制作源码](https://zxn091651.github.io/seu-spl/downloads/source.zip)、[校验清单](https://zxn091651.github.io/seu-spl/downloads/sha256.txt)和[单独影片](https://github.com/zxn091651/seu-spl/releases/tag/autumn-film-v2)。
 
 此仓库发布静态网页。GitHub Actions 从影片发布页取回四份 MP4，校验文件和离线包后部署至 [GitHub Pages](https://zxn091651.github.io/seu-spl/)。
 
@@ -28,3 +28,4 @@
 特别感谢 TomLee0616 的[《湖光之上 Above SEU Jiulonghu》](https://tomlee0616.github.io/seu-jiulonghu/)带来的创作灵感。
 
 三维场景均为通过许愿式提示词命令 GPT 6.3 Astra 生成，因此如果出现场景遗漏、场景建模错误，请见谅。
+

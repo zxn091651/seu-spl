@@ -1,4 +1,4 @@
-"""Build and check the Pages tree on the runner; no server access is used."""
+﻿"""Build and check the Pages tree on the runner; no server access is used."""
 from pathlib import Path
 import argparse
 import json
@@ -9,7 +9,7 @@ import subprocess
 from release import ROOT, SITE, DOWNLOADS, WORK, digest, public_files, offline_zip
 
 FILM="autumn-film-v2"
-EDITION="campus-v1"
+EDITION="campus-v2"
 BASE="https://github.com/zxn091651/seu-spl/releases/download/"
 def gh(*args):
     return subprocess.check_output(["gh",*args],text=True,encoding="utf-8").strip()
@@ -86,3 +86,4 @@ if __name__=="__main__":
     opt=ap.parse_args()
     if opt.publish_zip:publish()
     else:prepare(not opt.local)
+
