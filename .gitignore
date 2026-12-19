@@ -1,0 +1,5 @@
+.work/
+__pycache__/
+site/downloads/offline.zip
+site/media/**/*.mp4
+site/media/*.mp4
