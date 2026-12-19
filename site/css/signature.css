@@ -1,0 +1,73 @@
+/* The six colours, type axes, bevel and highlight follow xnzheng.cv. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage.woff2") format("woff2");
+  font-weight: 200 800; font-stretch: 75% 100%; font-display: swap;
+}
+.sig-footer {
+  --coral: #ff5a3c;
+  background: #f3ede2;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  text-align: center;
+  color: #14110f;
+  padding: clamp(44px,5.8vw,94px) 12px calc(clamp(50px,6.5vw,96px) + env(safe-area-inset-bottom));
+  font-family: "Bricolage Grotesque", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.sig-footer::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08  0 0 0 0 .07  0 0 0 0 .06  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+}
+.sig-footer .jt { display: inline-block; }
+.sig-footer .jw { display: inline-block; white-space: nowrap; }
+.sig-footer .jl { display: inline-block; position: relative; }
+.sig-footer .jl__in { display: inline-block; position: relative; will-change: transform; transform-origin: 50% 64%; user-select: none; -webkit-user-select: none; }
+.sig-footer .is-grabbing { cursor: grabbing; }
+.sig-footer .jt--gummy .jl__in {
+  color: var(--c, var(--coral));
+  --cd: color-mix(in srgb, var(--c, var(--coral)) 58%, #000);
+  text-shadow:
+    0 .007em 0 var(--cd), 0 .014em 0 var(--cd), 0 .021em 0 var(--cd), 0 .028em 0 var(--cd),
+    0 .035em 0 var(--cd), 0 .042em 0 var(--cd), 0 .049em 0 var(--cd), 0 .056em 0 var(--cd),
+    0 .063em 0 var(--cd), 0 .070em 0 var(--cd), 0 .077em 0 var(--cd), 0 .084em 0 var(--cd),
+    0 .12em .06em rgba(20, 17, 15, .28);
+}
+.sig-footer .jt--gummy .jl__in::after {
+  text-shadow: none; /* the highlight layer must not inherit the extrusion */
+  content: attr(data-ch); position: absolute; inset: 0; pointer-events: none;
+  color: transparent; background: linear-gradient(168deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, 0) 40%);
+  -webkit-background-clip: text; background-clip: text;
+}
+.sig-footer .signature {
+  cursor: grab; display: inline-block; color: #ff5a3c; letter-spacing: -.035em;
+  font-variation-settings: "opsz" 96, "wdth" 100; white-space: nowrap;
+  line-height: .9; font-size: min(27.5vw, 26vh, 245px);
+  padding: .04em .06em .12em; font-weight: 800;
+  touch-action: pan-y; -webkit-tap-highlight-color: transparent;
+}
+.sig-footer .jl { touch-action: none; }
+.sig-footer .signature.is-grabbing { cursor: grabbing; }
+.sig-footer .model-note { position: relative; max-width: 32em; margin: clamp(26px,3.2vw,50px) auto 0; text-align: center; color: #5c4c41; line-height: 1.9; font-size: clamp(14px,1.12vw,17px); text-wrap: balance; }
+.signature-links { position: relative; display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:14px 22px; margin-top: clamp(16px,2.4vw,36px); }
+.signature-links strong { font-size: clamp(20px,2.2vw,32px); font-weight: 900; letter-spacing: .13em; padding-left: .13em; }
+.signature-links nav { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.signature-links a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 46px;
+  color: #14110f; background: #ffb81c; padding: 10px 20px 12px; border-radius: 999px;
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / .14), inset 0 3px 0 rgb(255 255 255 / .45);
+  font-size: 16px; font-weight: 750; text-decoration:none;
+  transition: transform .28s cubic-bezier(.25,1.65,.5,1);
+}
+.signature-links a + a { background: #13c29a; }
+.signature-links a:hover { transform: translateY(-4px) rotate(-2deg); }
+.signature-links a + a:hover { transform: translateY(-4px) rotate(2deg); }
+.signature-links a:active { transform: translateY(2px) scale(.97); }
+.signature-links a:focus-visible { outline: 3px solid #303adb; outline-offset: 4px; }
+.signature-links svg { width: 14px; height: 14px; }
+body:has(#mini:not([hidden])) .sig-footer { padding-bottom: calc(105px + env(safe-area-inset-bottom)); }
+@media (max-width: 530px) {
+  .signature-links { flex-direction:column; }
+  .signature-links a { padding-inline: 16px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .signature-links a { transition: none; } }

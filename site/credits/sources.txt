@@ -1,0 +1,135 @@
+梧桐之下
+Beneath the Plane Trees
+东南大学四牌楼校区 · 南京
+https://seu-spl.xnzheng.cv/
+
+作品署名　郑栩宁 · Xuning
+个人主页　https://xnzheng.cv/
+LINUX DO　https://linux.do/u/zxn_091651/summary
+弹性署名取自作者主页。弹簧、字母动画和立体字样式沿用原站实现，适配本站页尾。
+https://github.com/zxn091651/zxn091651.github.io
+
+从南门往里走，一路踩着干叶。
+平日里去大礼堂只要几分钟，这一次，列车在五个片区绕了一圈，
+擦过穹顶，越过涌泉池，在大礼堂前停稳。下车以后，还有最后一小段路，留给脚步声。
+
+这是一部独立制作的三维校园作品，与学校没有隶属关系。轨道和行程为艺术创作。
+校名、标志等标识的权益归各自权利人。作品不用于实地导航、工程设计或设施评估。
+
+
+制作
+
+创作主题与方向    四牌楼深秋的晴日，行人在树下，落叶飘满中央大道。
+场景与影片        Codex 参与建模、轨道、摄影、灯光、合成、配乐与实时渲染。
+全校美术评审与建筑核查    Claude Code · Sonnet
+全校场景细化与建模纠正    Gemini · Neon
+网站设计与前端    Claude Code · Sonnet
+整合与测试        Codex
+技术              Python、NumPy、SciPy、Shapely、Embree、ModernGL、GLSL、
+                  Pillow、FFmpeg、WebGL 2 和原生网页技术。
+影片              1920 × 1080，24 帧/秒，4032 帧，2 分 48 秒。
+                  在线和离线播放均默认使用 1920 × 1080 原片。
+                  1280 × 720 省流版由原片转码，两版均保留立体声和章节。
+                  在线可选流畅 1080p，由有轨原片转码，分辨率、帧率及章节相同。
+                  浏览器按解码支持使用 AV1 或 H.264。离线包无需这两个副本。
+画面              本站影片、剧照、车厢和封面均取自本项目构建的三维场景。
+                  导览选景采用独立机位，便于看清列车经过的地点。
+                  浏览器会根据设备性能简化细节，光影与影片略有区别。
+
+特别鸣谢
+感谢 TomLee0616 的《湖光之上 Above SEU Jiulonghu》。
+看过列车沿九龙湖校区的中央大道爬升，我们也想从四牌楼的南门出发，
+坐着过山车，穿过秋天的梧桐树冠。
+https://tomlee0616.github.io/seu-jiulonghu/
+https://github.com/TomLee0616/seu-jiulonghu
+原作也启发了影片、路线导览与实时漫游之间的互动。本项目为四牌楼校区
+独立制作了模型、路线、影片、配乐与网页。
+
+
+地理资料
+
+地图数据 © OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+Open Data Commons Open Database License 1.0（ODbL）
+https://opendatacommons.org/licenses/odbl/1-0/
+四牌楼校区对象
+https://www.openstreetmap.org/relation/16272607
+
+处理过程包括裁切、坐标转换、轮廓和片区整理、补充估算建筑、场景标注与采样。
+衍生空间数据库按 ODbL 1.0 提供，可直接下载。
+https://seu-spl.xnzheng.cv/data/readme.txt
+https://seu-spl.xnzheng.cv/data/grounds.json
+https://seu-spl.xnzheng.cv/data/campus.json
+https://seu-spl.xnzheng.cv/data/track.geojson
+https://seu-spl.xnzheng.cv/data/chapters.json
+
+
+建筑和秋景考察
+
+东南大学四牌楼校区管理委员会 · 校区简介
+https://splgwh.seu.edu.cn/25035/list.htm
+东南大学校友总会 · 四牌楼校区历史建筑
+https://seuaa.seu.edu.cn/2023/1228/c51495a477423/pagem.htm
+东南大学新闻网 · 东南大学八大书院即将迎来全体本科新生
+https://news.seu.edu.cn/2025/0828/c5515a537512/page.htm
+东南大学转载《金陵晚报》 · 太平北路过街天桥
+https://www.seu.edu.cn/2016/0322/c124a153224/page.htm
+东南大学转载中国新闻网 · 梧桐大道秋景
+https://www.seu.edu.cn/2022/1115/c124a427652/page.htm
+东南大学新闻网转载《南京晨报》 · 东南梧桐，叶舞深秋
+https://news.seu.edu.cn/2021/1123/c5485a391964/page.htm
+中国日报网转载中新网 · 梧桐落叶与中央大道
+https://cn.chinadaily.com.cn/a/201911/19/WS5dd342b3a31099ab995eca4a.html
+新华网 · 梧桐文化节
+https://www.news.cn/photo/20261128/fa588c9a53d44a04a966ff851abde52d/c.html
+扬子晚报 · 文化节现场
+https://www.yzwb.net/news/jy/202611/t20261128_417268.html
+校舍复核与实景参考
+
+东南大学建筑学院 · 《紫气东南》与四牌楼历年校舍图
+https://arch.seu.edu.cn/2022/0610/c9118a411434/page.htm
+东南大学 · 南京地校珍藏集，含校西学生公寓、食堂与教学建筑
+https://dxfh.seu.edu.cn/2018/0515/c6638a216633/page.htm
+东南大学新闻网 · 校西学生公寓
+https://news.seu.edu.cn/2025/0828/c5485a537495/page.htm
+东南大学新闻网 · 逸夫建筑馆、逸夫科技馆
+https://news.seu.edu.cn/2014/0108/c5541a52635/page.htm
+东南大学建筑学院 · 老体育馆
+https://arch.seu.edu.cn/2017/0628/c9122a192463/page.htm
+东南大学校史馆、四牌楼校区管理委员会 · 工艺实习场
+https://history.seu.edu.cn/18649/list.htm
+https://splgwh.seu.edu.cn/2021/0426/c25044a369500/page.htm
+东南大学教育基金会 · 李文正楼
+https://seuef.seu.edu.cn/1007/list.htm
+东南大学图书馆 · 四牌楼新馆沿革
+https://lib.seu.edu.cn/upload_files/article/457/1_20220701145952.pdf
+东南大学新闻网 · 百年鼎
+https://news.seu.edu.cn/2013/0514/c5541a51587/page.htm
+
+特别感谢作者提供的实景参考，包括大草坪百年鼎的正面与侧面、操场旁的校史馆和老体育馆的外楼梯、门廊与匾额。
+校园各片区的空间关系另参照了高德地图、Google 地图与 Esri World Imagery 的公开视图。
+上述资料用于辨认空间、建筑和植物形态，原摄影作品未随本项目分发。
+
+
+音乐与声音
+
+《梧桐之下》为本片编写的圆舞曲。配乐下载为纯音乐。
+影片及三维漫游混入了合成的林间风、鸟鸣、轮轨、喷泉与踩叶声。
+钢琴音源    Salamander Grand Piano V2，Alexander Holm
+来源        https://github.com/Tonejs/audio/blob/master/salamander/README
+采样镜像    https://tonejs.github.io/audio/salamander/
+许可        Creative Commons Attribution 3.0 Unported
+            https://creativecommons.org/licenses/by/3.0/
+本项目对所用样本做了移调、包络、混响和混音处理，与合成声部重新编排。
+采样作者未参与本项目，许可仅指相应音源。
+
+字体
+影片和图示在制作环境中使用 Noto Serif SC、Noto Sans SC、楷体及西文字体排版。
+系统字体仅作为画面的一部分呈现，下载包不含专有字体程序。
+
+网站的本地字库选自以下开放字体，按页面用字做了子集处理，许可均为 SIL OFL 1.1。
+Noto Serif SC    https://github.com/google/fonts/tree/main/ofl/notoserifsc
+Ma Shan Zheng    https://github.com/google/fonts/tree/main/ofl/mashanzheng
+Fraunces         https://github.com/google/fonts/tree/main/ofl/fraunces
+Bricolage Grotesque（Xuning 字样） https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque
+各字体的作者和完整许可见 credits 目录中相应的 OFL.txt。

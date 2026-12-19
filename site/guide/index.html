@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>路线导览 · 梧桐之下</title>
+<meta name="description" content="跟着列车走一遍四牌楼：五个片区、143 组建筑轮廓、62 处沿途地点，地图、选景与影片同步。">
+<meta name="theme-color" content="#1763d6">
+<link rel="canonical" href="https://seu-spl.xnzheng.cv/guide/">
+<meta property="og:title" content="路线导览 · 梧桐之下">
+<meta property="og:image" content="https://seu-spl.xnzheng.cv/media/preview.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/guide.css">
+<script defer src="../js/common.js"></script>
+<script defer src="../js/guide-map.js"></script>
+<script defer src="../js/guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#place-name">跳到当前地点</a>
+
+<header class="bar">
+  <a class="brand" data-carry="../" href="../" title="回到首页">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3c2.4 5.800 4.700 8.400 7.900 10.400l5.500-2.900c-.7 5.100-.1 8.600 1.800 11 4.400-1.600 9.200-1.800 14.500-3.100-3.1 5.100-4 9-3.700 12.5L62.400 34c-5.500 1-9.200 2.7-12.3 5.4l1.8 6.800c-5.3-1.600-10.3-1.6-15 .3l-2.1-.6.8 15.1h-3.7l1-15.1-2.1.6c-4.700-1.9-9.700-1.9-15-.3l1.8-6.800C14.5 36.700 10.800 35 5.3 34l4.4-3.1c.3-3.5-.6-7.400-3.7-12.5 5.3 1.3 10.1 1.500 14.5 3.1 1.9-2.400 2.5-5.9 1.8-11l5.500 2.9C31 11.4 29.600 8.800 32 3z"/></svg>
+    <span>梧桐之下</span>
+  </a>
+  <h1>路线导览</h1>
+  <nav aria-label="页面导航">
+    <a class="wide" data-carry="../#cinema" href="../#cinema">看影片</a>
+    <a data-carry="../explore/" href="../explore/"><span>三维<span class="wide">校园</span></span></a>
+    <button type="button" id="open-directory" class="compact" aria-haspopup="dialog"><span data-icon="list"></span><span>目录</span></button>
+    <button type="button" id="open-about" aria-haspopup="dialog" title="资料与说明" aria-label="资料与说明"><span data-icon="info"></span><span class="wide">资料与说明</span></button>
+    <button type="button" id="open-help" aria-haspopup="dialog" title="操作帮助" aria-label="操作帮助"><span data-icon="help"></span><span class="wide">帮助</span></button>
+  </nav>
+</header>
+
+<main class="board">
+  <section class="map" aria-label="路线地图">
+    <canvas id="map" tabindex="0" role="application" aria-label="四牌楼路线地图。拖动平移，滚轮或双指缩放，加减号缩放，0 复位。地点可在目录中用键盘选择。"></canvas>
+    <p class="map-wait" id="map-wait" role="status">正在铺开地图……</p>
+    <div class="map-tools" role="group" aria-label="地图控制">
+      <button type="button" id="zoom-in" aria-label="放大" title="放大"><span data-icon="plus"></span></button>
+      <button type="button" id="zoom-out" aria-label="缩小" title="缩小"><span data-icon="minus"></span></button>
+      <button type="button" id="zoom-reset" aria-label="复位到全图" title="复位到全图"><span data-icon="reset"></span></button>
+      <button type="button" id="follow" aria-label="镜头自动跟随" title="镜头自动跟随" aria-pressed="true"><span data-icon="locate"></span></button>
+    </div>
+    <div class="north" aria-label="指北针"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2 20 26 12 21z" fill="#e4541c"/><path d="M12 2 4 26l8-5z" fill="#132449"/></svg><b>北</b></div>
+    <div class="scalebar" id="scalebar"><i></i><span class="num">100 米</span></div>
+    <p class="map-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a></p>
+    <div class="tip" id="tip" hidden></div>
+  </section>
+
+  <aside class="side" aria-label="沿途画面与地点">
+    <div class="modes">
+      <div class="seg" id="modes" role="group" aria-label="导览方式">
+        <button type="button" data-mode="stills" aria-pressed="true">选景</button>
+        <button type="button" data-mode="online" aria-pressed="false">在线影片</button>
+        <button type="button" data-mode="local" aria-pressed="false">本地影片</button>
+      </div>
+      <input type="file" id="file" accept="video/mp4,.mp4" class="sr" tabindex="-1" aria-label="选择本地的本片 MP4">
+    </div>
+
+    <div class="viewer" id="viewer">
+      <button type="button" class="stillbox" id="stillbox" aria-label="放大当前选景">
+        <img id="still-a" alt="" decoding="async">
+        <img id="still-b" alt="" decoding="async">
+        <span class="zoomhint" data-icon="expand"></span>
+      </button>
+      <video id="film" playsinline preload="none" hidden aria-label="《梧桐之下》影片"></video>
+      <div class="viewer-busy" id="busy" hidden role="status">正在读取影片……</div>
+    </div>
+    <div class="viewer-under">
+      <div class="seg small" id="quality" role="group" aria-label="影片清晰度" hidden>
+        <button type="button" data-q="1080" aria-pressed="true" title="1920 × 1080 原片">原片 1080p</button>
+        <button type="button" data-q="smooth" data-smooth aria-pressed="false" title="同样 1920 × 1080，适合较慢的网络">流畅 1080p</button>
+        <button type="button" data-q="720" aria-pressed="false">720p</button>
+      </div>
+      <button type="button" class="textbtn" id="reselect" hidden>换一个文件</button>
+      <button type="button" class="textbtn" id="mute" title="静音" hidden><span data-icon="volume"></span><span>静音</span></button>
+      <button type="button" class="textbtn" id="full" title="全屏" hidden><span data-icon="full"></span><span>全屏</span></button>
+      <button type="button" class="textbtn" id="album"><span data-icon="expand"></span><span>看选景大图</span></button>
+    </div>
+    <p class="notice" id="notice" role="alert" hidden></p>
+
+    <div class="place">
+      <p class="place-no num"><b id="place-no">01</b> / 62</p>
+      <div>
+        <h2 id="place-name" tabindex="-1">四牌楼南大门</h2>
+        <p class="en" id="place-en" lang="en">South Gate</p>
+      </div>
+      <a id="walk-stop" class="walk-stop" href="../explore/" hidden>走到这里 ↗</a>
+    </div>
+    <p class="place-note" id="place-note"></p>
+
+    <div class="dir-host" id="dir-host">
+      <div class="directory" id="directory">
+        <label class="search"><span data-icon="search"></span><span class="sr">搜索地点</span><input type="search" id="search" placeholder="搜地点：中文、English 或编号" autocomplete="off" enterkeyhint="go"></label>
+        <ol class="places" id="places"></ol>
+        <p class="empty" id="empty" hidden>没有找到这个地点，换个词试试。</p>
+      </div>
+    </div>
+  </aside>
+
+  <section class="deck" aria-label="播放控制">
+    <div class="transport">
+      <button type="button" id="prev" aria-label="上一站" title="上一站（←）"><span data-icon="prev"></span></button>
+      <button type="button" id="play" class="primary" aria-label="播放" title="播放或暂停（空格）"><span data-icon="play"></span></button>
+      <button type="button" id="next" aria-label="下一站" title="下一站（→）"><span data-icon="next"></span></button>
+      <label class="rate"><span class="sr">播放倍速</span>
+        <select id="rate">
+          <option value="0.5">0.5 倍</option>
+          <option value="1" selected>1 倍</option>
+          <option value="1.5">1.5 倍</option>
+          <option value="2">2 倍</option>
+        </select>
+      </label>
+    </div>
+    <div class="profile">
+      <canvas id="profile" tabindex="0" role="slider" aria-label="时间轴与镜头高度" aria-valuemin="0" aria-valuemax="168" aria-valuenow="0"></canvas>
+    </div>
+    <dl class="readout">
+      <div><dt>时间</dt><dd class="num"><b id="clock">00:00</b> / 02:48</dd></div>
+      <div><dt>里程</dt><dd class="num"><b id="km">0.00</b> / 4.05 km</dd></div>
+      <div><dt>镜头高度</dt><dd class="num"><b id="height">2.1</b> m</dd></div>
+    </dl>
+  </section>
+</main>
+
+<div class="modal" id="dir-modal" role="dialog" aria-modal="true" aria-labelledby="dir-title">
+  <div class="sheet dir-sheet">
+    <h2 id="dir-title">沿途 62 处</h2>
+    <button type="button" class="sheet-close" data-close aria-label="关闭目录"><span data-icon="close"></span></button>
+    <div id="dir-slot"></div>
+  </div>
+</div>
+
+<div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+  <div class="sheet">
+    <h2 id="help-title">怎么看这张导览</h2>
+    <button type="button" class="sheet-close" data-close aria-label="关闭帮助"><span data-icon="close"></span></button>
+    <dl class="keys">
+      <dt><kbd>空格</kbd></dt><dd>播放或暂停</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>上一站、下一站</dd>
+      <dt><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></dt><dd>地图放大、缩小、复位</dd>
+      <dt><kbd>Shift</kbd> + 方向键</dt><dd>焦点在地图上时平移</dd>
+      <dt>拖动 / 双指</dt><dd>平移和缩放地图。手动拖动会暂停自动跟随，点定位按钮恢复</dd>
+      <dt>点编号</dt><dd>跳到那一处</dd>
+      <dt>点建筑</dt><dd>看名称与估计高度</dd>
+      <dt>高度曲线</dt><dd>点按或拖动，跳到任意时刻</dd>
+    </dl>
+    <h3>三种导览方式</h3>
+    <ul>
+      <li><b>选景</b>：不读影片，按时间轴依次展示 62 张独立机位的画面，最省流量。</li>
+      <li><b>在线影片</b>：默认 1920 × 1080 原片。<span data-smooth>缓冲跟不上可选「流畅 1080p」，分辨率相同、数据量小得多。</span>720p 也可手动选，换源时保留进度。</li>
+      <li><b>本地影片</b>：选择你下载的本片 MP4（时长约 2 分 48 秒）。文件只在这台设备上读取，不会上传。</li>
+    </ul>
+    <p>选景是为看清地点另拍的机位，与影片同一秒的画幅会有区别。</p>
+  </div>
+</div>
+
+<div class="modal" id="about" role="dialog" aria-modal="true" aria-labelledby="about-title">
+  <div class="sheet">
+    <h2 id="about-title">资料与说明</h2>
+    <button type="button" class="sheet-close" data-close aria-label="关闭说明"><span data-icon="close"></span></button>
+    <h3>地图与空间数据</h3>
+    <ul>
+      <li>地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>，衍生空间数据库按 <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License 1.0</a> 提供。</li>
+      <li><a href="../data/readme.txt">空间数据说明与坐标约定</a></li>
+      <li><a href="../data/campus.json" download>campus.json</a> · <a href="../data/track.geojson" download>track.geojson</a></li>
+    </ul>
+    <h3>哪些是推定</h3>
+    <ul>
+      <li>楼高、层数、部分立面与英文名含艺术推定，其中 32 组为估算体量。</li>
+      <li>轨道与行程是虚构的艺术创作。请勿用于实地导航、工程设计或安全评估。</li>
+      <li>这是独立制作的作品，与学校没有隶属关系。</li>
+    </ul>
+    <h3>署名与来源</h3>
+    <ul>
+      <li><a href="../credits/sources.txt">完整署名、考察资料、音源与字体许可</a></li>
+      <li><a href="../downloads/source.zip" download>本站源码（source.zip）</a></li>
+    </ul>
+    <h3>特别鸣谢</h3>
+    <p>感谢 TomLee0616 的<a href="https://tomlee0616.github.io/seu-jiulonghu/" target="_blank" rel="noopener">《湖光之上 Above SEU Jiulonghu》</a>，让我们有了坐过山车看四牌楼的灵感。<a href="https://github.com/TomLee0616/seu-jiulonghu" target="_blank" rel="noopener">原项目 GitHub 仓库</a></p>
+    <h3>郑栩宁 · Xuning</h3>
+    <p><a href="https://xnzheng.cv/" target="_blank" rel="noopener">个人主页</a> · <a href="https://linux.do/u/zxn_091651/summary" target="_blank" rel="noopener">LINUX DO</a></p>
+  </div>
+</div>
+</body>
+</html>

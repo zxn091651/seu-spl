@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>梧桐之下 · 东南大学四牌楼校区的一趟晴日过山车</title>
+<meta name="description" content="从四牌楼南门出发，一路踩着干叶。2 分 48 秒，16 章，绕过铜绿穹顶、掠过涌泉池，在大礼堂前停车。独立制作的三维校园作品：1080p 影片、路线导览与实时三维漫游。">
+<meta name="theme-color" content="#1763d6">
+<link rel="canonical" href="https://seu-spl.xnzheng.cv/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="梧桐之下 Beneath the Plane Trees">
+<meta property="og:description" content="东南大学四牌楼校区的深秋晴日，乘车穿过梧桐树冠。影片、路线导览与三维校园。">
+<meta property="og:url" content="https://seu-spl.xnzheng.cv/">
+<meta property="og:image" content="https://seu-spl.xnzheng.cv/media/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/signature.css">
+<meta name="author" content="郑栩宁 · Xuning">
+<script defer src="js/common.js"></script>
+<script defer src="js/home.js"></script>
+<script defer src="js/signature.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 64 64"><path d="M32 3c2.4 5.800 4.700 8.400 7.900 10.400l5.500-2.900c-.7 5.100-.1 8.600 1.800 11 4.400-1.600 9.200-1.800 14.500-3.100-3.1 5.100-4 9-3.700 12.5L62.400 34c-5.500 1-9.200 2.7-12.3 5.4l1.8 6.800c-5.3-1.600-10.3-1.6-15 .3l-2.1-.6.8 15.1h-3.7l1-15.1-2.1.6c-4.700-1.9-9.700-1.9-15-.3l1.8-6.800C14.5 36.700 10.800 35 5.3 34l4.4-3.1c.3-3.5-.6-7.400-3.7-12.5 5.3 1.3 10.1 1.500 14.5 3.1 1.9-2.400 2.5-5.9 1.8-11l5.500 2.9C31 11.4 29.600 8.800 32 3z"/></symbol>
+</svg>
+<a class="skip" href="#cinema">跳到影片</a>
+
+<header class="hero" id="top">
+  <picture class="hero-art">
+    <source media="(max-aspect-ratio: 4/5)" srcset="media/vertical-small.webp 720w, media/vertical.webp 1200w" sizes="100vw">
+    <img src="media/cover.webp" srcset="media/cover-small.webp 1008w, media/cover.webp 2160w" sizes="100vw" alt="晴朗深秋的四牌楼中央大道：金黄的梧桐树冠在头顶合拢，路面铺满落叶，尽头是大礼堂。" fetchpriority="high">
+  </picture>
+  <canvas class="hero-leaves" aria-hidden="true"></canvas>
+
+  <nav class="topnav" aria-label="页面导航">
+    <a href="#cinema">观影</a>
+    <a data-carry="guide/" href="guide/"><span class="long">路线</span>导览</a>
+    <a data-carry="explore/" href="explore/">三维<span class="long">校园</span></a>
+    <a class="wide" href="#route">十六站</a>
+    <a class="wide" href="#album">相册</a>
+    <a class="wide" href="#takeaway">下载</a>
+  </nav>
+
+  <div class="banner">
+    <svg class="banner-leaf" aria-hidden="true"><use href="#leaf"/></svg>
+    <p class="banner-place">东南大学<wbr>四牌楼校区<span>南京 · 深秋 · 晴</span></p>
+    <h1><span class="banner-zh">梧桐之下</span><span class="banner-en" lang="en">Beneath the Plane Trees</span></h1>
+  </div>
+
+  <div class="boarding">
+    <p class="boarding-line">南门上车，到大礼堂前下车</p>
+    <p class="boarding-meta num"><span>02<i>分</i>48<i>秒</i></span><span>4.05<i>公里</i></span><span>16<i>章</i></span></p>
+    <div class="boarding-actions">
+      <button type="button" class="btn btn-gold" id="hero-play"><span data-icon="play"></span><span id="hero-play-label">上车观影</span></button>
+      <a class="btn btn-line wide" data-carry="guide/" href="guide/">看路线图</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="story" aria-labelledby="story-title">
+    <div class="story-text">
+      <h2 id="story-title">平日里几分钟的路，<br>这一次绕了五个片区。</h2>
+      <p>从南门往里走，一路踩着干叶。平日里去大礼堂只要几分钟，这一次，列车在主校区、沙塘园、成园、文昌和校西绕了一圈，擦过铜绿的穹顶，掠过涌泉池，在大礼堂前停下。</p>
+      <p>下车以后，还有最后一小段路：走回梧桐树下，留给脚步声。</p>
+      <p class="story-links">
+        <a class="btn btn-blue" data-carry="explore/?view=walk&amp;spot=grove" href="explore/?view=walk&amp;spot=grove">去梧桐树下走走</a>
+        <a class="btn btn-line" data-carry="guide/" href="guide/">沿路线慢慢看</a>
+      </p>
+    </div>
+    <figure class="story-car">
+      <img src="media/thumbs/tram.webp" srcset="media/thumbs/tram.webp 720w, media/gallery/tram.webp 2048w" sizes="(max-width: 860px) 92vw, 46vw" width="2048" height="1152" loading="lazy" alt="停在梧桐树下的墨绿色车厢“梧桐号”，红木座椅，车头有梧桐叶徽记。">
+      <figcaption><b>梧桐号</b>墨绿车身，红木座椅，车头嵌一片叶。</figcaption>
+    </figure>
+  </section>
+
+  <section class="cinema" id="cinema" aria-labelledby="cinema-title">
+    <div class="section-head">
+      <h2 id="cinema-title">放映</h2>
+      <p>默认播放 1920 × 1080 原片。<span data-smooth>网络较慢时可换「流畅 1080p」，分辨率相同，数据量更小。</span>720p 也可手动选，进度不丢。</p>
+    </div>
+
+    <div class="player" id="player">
+      <div class="screen" id="screen">
+        <video id="film" preload="metadata" playsinline aria-label="《梧桐之下》影片，时长 2 分 48 秒"></video>
+        <button type="button" class="big-play" id="big-play" aria-label="播放影片"><span data-icon="play"></span></button>
+        <div class="spinner" id="spinner" hidden aria-hidden="true"></div>
+        <div class="film-error" id="film-error" role="alert" hidden>
+          <p class="film-error-title">影片暂时没能放出来</p>
+          <p id="film-error-text">请检查网络后重试，或换一个清晰度。</p>
+          <div>
+            <button type="button" class="btn btn-gold" id="film-retry">重新加载</button>
+            <button type="button" class="btn btn-line" id="film-other">改用 720p</button>
+            <a class="btn btn-line" data-carry="guide/" href="guide/">先看路线导览</a>
+            <a class="btn btn-line" href="#takeaway">下载影片</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck" id="deck">
+        <div class="seek" id="seek">
+          <div class="seek-track" id="seek-track" aria-hidden="true"></div>
+          <input type="range" id="seek-input" min="0" max="168" step="0.1" value="0" aria-label="播放进度">
+          <output class="seek-tip" id="seek-tip" hidden></output>
+        </div>
+        <div class="deck-row">
+          <button type="button" class="round primary" id="play" aria-label="播放" title="播放（空格）"><span data-icon="play"></span></button>
+          <p class="clock num"><b id="now">00:00</b><span>/</span><span id="total">02:48</span></p>
+          <p class="here" id="here"><span class="num">01</span> 南大门</p>
+          <div class="deck-tools">
+            <div class="volume">
+              <button type="button" class="round" id="mute" aria-label="静音" title="静音（M）"><span data-icon="volume"></span></button>
+              <input type="range" id="volume" min="0" max="1" step="0.02" value="1" aria-label="音量">
+            </div>
+            <label class="pill-select"><span class="sr">播放倍速</span>
+              <select id="rate">
+                <option value="0.5">0.5 倍</option>
+                <option value="1" selected>1 倍</option>
+                <option value="1.5">1.5 倍</option>
+                <option value="2">2 倍</option>
+              </select>
+            </label>
+            <div class="seg" id="quality" role="group" aria-label="清晰度">
+              <button type="button" data-q="1080" aria-pressed="true" title="1920 × 1080 原片，画质最完整，需要较快的网络">原片 1080p</button>
+              <button type="button" data-q="smooth" data-smooth aria-pressed="false" title="同样 1920 × 1080，高效编码，适合较慢的网络">流畅 1080p</button>
+              <button type="button" data-q="720" aria-pressed="false" title="1280 × 720 省流版">720p</button>
+            </div>
+            <button type="button" class="round" id="cc" aria-label="声音提示字幕" title="声音提示字幕" aria-pressed="false"><span data-icon="cc"></span></button>
+            <button type="button" class="round" id="full" aria-label="全屏" title="全屏（F）"><span data-icon="full"></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="cinema-after">
+      <a data-carry="guide/" href="guide/">对照地图看影片</a>
+      <a data-carry="explore/" href="explore/">在三维校园里接着走</a>
+      <a href="#takeaway">下载影片与离线版</a>
+      <a href="data/transcript.txt">影片文字版</a>
+    </p>
+  </section>
+
+  <section class="route" id="route" aria-labelledby="route-title">
+    <div class="section-head">
+      <h2 id="route-title">沿线十六站</h2>
+      <p class="route-now" aria-live="off">现在 <b class="num" id="route-clock">00:00</b><span class="num"> / 02:48</span> <span id="route-place">南大门</span></p>
+    </div>
+    <div class="profile" id="profile">
+      <svg id="profile-svg" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
+        <path class="profile-area" d=""/>
+        <path class="profile-line" d="" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="profile-marks" id="profile-marks" aria-hidden="true"></div>
+      <div class="profile-car" id="profile-car" aria-hidden="true"><svg><use href="#leaf"/></svg></div>
+      <p class="profile-cap">全程镜头高度，点任意处从那里看起</p>
+    </div>
+    <ol class="stations" id="stations">
+      <li class="stations-wait">正在排车次表……</li>
+    </ol>
+    <noscript><p class="noscript">开启 JavaScript 后可播放影片和按章节跳转，下方也可直接下载。</p></noscript>
+  </section>
+
+  <section class="album" id="album" aria-labelledby="album-title">
+    <div class="section-head">
+      <h2 id="album-title">晴日相册</h2>
+      <div class="seg" id="album-filter" role="group" aria-label="相册分类">
+        <button type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-filter="campus" aria-pressed="false">校园</button>
+        <button type="button" data-filter="ride" aria-pressed="false">车上与车厢</button>
+      </div>
+    </div>
+    <ul class="mosaic" id="mosaic"></ul>
+  </section>
+
+  <section class="ways" aria-label="继续游览">
+    <a class="way" data-carry="guide/" href="guide/">
+      <img src="media/route.webp" width="1400" height="1032" loading="lazy" alt="全程路线图：一条朱红色轨道穿过五个片区。">
+      <span class="way-plate"><b>路线导览</b><span>六十二处地点，一张会跟着车走的地图。</span></span>
+    </a>
+    <a class="way" data-carry="explore/" href="explore/">
+      <img src="media/thumbs/aerial.webp" srcset="media/thumbs/aerial.webp 720w, media/gallery/aerial.webp 2048w" sizes="(max-width: 860px) 100vw, 50vw" width="2048" height="1152" loading="lazy" alt="从空中看四牌楼校区，红瓦屋顶与金色树冠相间。">
+      <span class="way-plate"><b>三维校园</b><span>143 组建筑，操纵人物步行，或坐上过山车。</span></span>
+    </a>
+  </section>
+
+  <section class="takeaway" id="takeaway" aria-labelledby="takeaway-title">
+    <div class="section-head">
+      <h2 id="takeaway-title">带走这个秋天</h2>
+      <p>影片、图和数据都可以直接下载。</p>
+    </div>
+    <ul class="files">
+      <li><a href="media/sipailou-1080p.mp4" download><span class="f-name">影片原片</span><span class="f-desc">MP4 · 1920 × 1080 · 立体声</span><span class="f-size num" data-size="media/sipailou-1080p.mp4"></span></a></li>
+      <li><a href="media/sipailou-720p.mp4" download><span class="f-name">影片省流版</span><span class="f-desc">MP4 · 1280 × 720</span><span class="f-size num" data-size="media/sipailou-720p.mp4"></span></a></li>
+      <li><a href="https://github.com/zxn091651/seu-spl/releases/download/campus-v1/offline.zip" download><span class="f-name">离线导览包</span><span class="f-desc">ZIP · 三维校园、导览、1080p 原片与 720p</span><span class="f-size"></span></a></li>
+      <li><a href="media/cover-4k.jpg" download><span class="f-name">4K 封面</span><span class="f-desc">JPG · 3840 × 2160</span><span class="f-size num" data-size="media/cover-4k.jpg"></span></a></li>
+      <li><a href="media/route.png" download><span class="f-name">全程路线图</span><span class="f-desc">PNG · 4800 × 3540</span><span class="f-size num" data-size="media/route.png"></span></a></li>
+      <li><a href="media/score.mp3" download><span class="f-name">纯配乐</span><span class="f-desc">MP3 · 《梧桐之下》圆舞曲</span><span class="f-size num" data-size="media/score.mp3"></span></a></li>
+      <li><a href="media/sipailou.srt" download><span class="f-name">双语地名字幕</span><span class="f-desc">SRT · 中文 / English</span><span class="f-size num" data-size="media/sipailou.srt"></span></a></li>
+      <li><a href="data/track.geojson" download><span class="f-name">虚拟中心线</span><span class="f-desc">GeoJSON · ODbL 1.0</span><span class="f-size num" data-size="data/track.geojson"></span></a></li>
+      <li><a href="downloads/source.zip" download><span class="f-name">本站源码</span><span class="f-desc">ZIP · 几何、渲染、声音与网页</span><span class="f-size"></span></a></li>
+    </ul>
+  </section>
+
+  <section class="thanks" id="thanks" aria-labelledby="thanks-title">
+    <svg aria-hidden="true"><use href="#leaf"/></svg>
+    <h2 id="thanks-title">特别鸣谢</h2>
+    <p class="thanks-film"><a href="https://tomlee0616.github.io/seu-jiulonghu/" target="_blank" rel="noopener">《湖光之上 <span lang="en">Above SEU Jiulonghu</span>》</a></p>
+    <p>感谢 TomLee0616。是九龙湖上的这趟虚拟过山车，让我们有了坐过山车看四牌楼的灵感。</p>
+    <p class="thanks-links">
+      <a class="btn btn-blue" href="https://tomlee0616.github.io/seu-jiulonghu/" target="_blank" rel="noopener">去看《湖光之上》</a>
+      <a class="btn btn-line" href="https://github.com/TomLee0616/seu-jiulonghu" target="_blank" rel="noopener">原项目 GitHub 仓库</a>
+    </p>
+    <p class="thanks-note">本站的模型、路线、影片、配乐与网页为独立制作。</p>
+  </section>
+</main>
+
+<footer id="about">
+  <div class="colophon">
+  <div class="colophon-grid">
+    <div>
+      <p class="brand"><svg aria-hidden="true"><use href="#leaf"/></svg>梧桐之下</p>
+      <p lang="en" class="en colophon-en">Beneath the Plane Trees</p>
+      <p>这是一部独立制作的三维校园作品，与学校没有隶属关系。轨道和行程为艺术创作。校名、标志等标识的权益归各自权利人。</p>
+      <p>作品不用于实地导航、工程设计或设施评估。</p>
+    </div>
+    <div>
+      <h2>画面与规格</h2>
+      <dl class="specs">
+        <dt>影片</dt><dd>1920 × 1080 · 24 帧 / 秒 · 4032 帧 · 2 分 48 秒</dd>
+        <dt>校园</dt><dd>五个片区 · 143 组建筑 · 3347 株树（含临街配景）</dd>
+        <dt>几何</dt><dd>11,934,417 个三角面（按实例展开）</dd>
+        <dt>行程</dt><dd>虚拟轨道 4051.8 米 · 16 章 · 62 处地点</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>空间数据</h2>
+      <p>建筑、道路与水体基于公开地图和照片。部分立面、楼高、英文名及 32 组建筑体量为艺术推定。</p>
+      <p>地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>，衍生空间数据库按 <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> 提供。</p>
+      <p><a href="data/readme.txt">数据说明</a></p>
+    </div>
+    <div>
+      <h2>署名与来源</h2>
+      <p>郑栩宁策划。Claude Code · Sonnet 负责全校美术评审、楼栋核查和网页设计，Gemini · Neon 负责场景细化与建模纠正。Codex 制作场景、影片与配乐，并实现三维交互。</p>
+      <p><a href="credits/sources.txt">完整署名、资料与字体许可</a></p>
+      <p><a href="downloads/source.zip" download>本站源码（source.zip）</a></p>
+    </div>
+  </div>
+  </div>
+  <section class="sig-footer" id="author" aria-label="作者署名">
+    <h2 class="signature jt jt--gummy" id="xuning" title="拖一拖字母">Xuning</h2>
+    <div class="signature-links">
+      <strong>郑栩宁</strong>
+      <nav aria-label="作者链接">
+        <a href="https://xnzheng.cv/" target="_blank" rel="noopener">个人主页<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+        <a href="https://linux.do/u/zxn_091651/summary" target="_blank" rel="noopener">LINUX DO<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+      </nav>
+    </div>
+    <p class="model-note">三维场景均为通过许愿式提示词命令 GPT 6.3 Astra 生成，<wbr>因此如果出现场景遗漏、场景建模错误，请见谅。</p>
+  </section>
+</footer>
+
+<div class="mini" id="mini" hidden>
+  <button type="button" class="round primary" id="mini-play" aria-label="播放"><span data-icon="play"></span></button>
+  <p><b id="mini-place">南大门</b><span class="num"><span id="mini-now">00:00</span> / 02:48</span></p>
+  <button type="button" class="mini-back" id="mini-back">回到画面</button>
+</div>
+</body>
+</html>
