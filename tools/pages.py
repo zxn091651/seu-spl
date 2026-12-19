@@ -47,14 +47,17 @@ def publish():
     path=WORK/"offline.zip"
     if digest(path)!=checks()["downloads/offline.zip"]:raise ValueError("Offline ZIP changed")
     def edition():
-        info=json.loads(gh("api","repos/{owner}/{repo}/releases"))
+        info=json.loads(gh("api","repos/{owner}/{repo}/releases","--paginate"))
         return next((q for q in info if q["tag_name"]==EDITION),None)
     release=edition()
     if not release:
         gh("release","create",EDITION,"--draft","--target",os.environ["GITHUB_SHA"],
             "--title","梧桐之下 · 校园漫游离线版",
             "--notes","完整解压 offline.zip 后打开 index.html。内含 1080p 有轨原片、路线导览、五片区三维漫游与人物步行。")
-        release=edition()
+        for delay in (1,2,4,8,15):
+            time.sleep(delay)
+            release=edition()
+            if release:break
     if release is None:
         raise RuntimeError("Release draft is not accessible")
     for data in [path,DOWNLOADS/"sha256.txt"]:
