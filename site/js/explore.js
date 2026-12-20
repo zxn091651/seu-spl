@@ -569,7 +569,7 @@
   function syncDrag(save=false) {
     const {mode,speed}=dragSettings, look=mode==='look';
     const label=look?'转动视线':'拖动景物';
-    const hint=look?'向右拖，视线向右转':'向右拖，景物向右移';
+    const hint=look?'移动鼠标即可转动视线；向右拖也向右转':'移动鼠标即可转动视线；向右拖，景物向右移';
     const shortcut=$('drag-toggle');
     shortcut.hidden=view==='overview';
     shortcut.querySelector('span').textContent=label;
@@ -625,7 +625,7 @@
       }
       walker.turn(drag);nudge();return;
     }
-    if (view === 'overview') { orbit.pan(drag, true); return; }
+    if (view === 'overview') { if (drag.hover) orbit.rotate(drag); else orbit.pan(drag, true); return; }
     if (!riding()) {
       if (centered) orbit.rotate(drag);
       else orbit.look(drag);
@@ -652,6 +652,10 @@
     },
     end() { dragging = false; nudge(); },
     rotate: turn,
+    hover(drag) {
+      drag.speed = dragSettings.speed;
+      turn(drag);
+    },
     pan(drag, multi) {
       if(view==='walk'){turn(drag);return;}
       if (riding()) { if (playing || !multi) { turn(drag); return; } freeFromRide(); view = 'free'; viewUI(); }

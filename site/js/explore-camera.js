@@ -195,6 +195,7 @@
   WT.gestures = (node, on, labels) => {
     const pts = new Map();
     let moved = 0, multi = false, started = 0, lastTap = null, panning = false;
+    let hover = null;
     const segment = (from, to) => ({from, to, w: node.clientWidth, h: node.clientHeight});
     let down, active = false, session = {}, marker = null;
     const at = e => { const r = node.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -203,7 +204,7 @@
       if (!pts.size) marker=e.target.closest('#labels button');
       if (marker) e.preventDefault();
       node.setPointerCapture(e.pointerId);
-      if (!pts.size) { session = {}; down = at(e); active = false; moved = 0; multi = false; started = e.timeStamp; panning = e.button > 0 || e.shiftKey; }
+      if (!pts.size) { hover = null; session = {}; down = at(e); active = false; moved = 0; multi = false; started = e.timeStamp; panning = e.button > 0 || e.shiftKey; }
       pts.set(e.pointerId, at(e));
       on.start();
     };
@@ -218,8 +219,20 @@
     labels?.addEventListener('contextmenu',e=>e.preventDefault());
     const move = e => {
       const old = pts.get(e.pointerId);
-      if (!old) return;
       const p = at(e);
+      if (!old) {
+        // Desktop pointing is a continuous look control. Touch still waits
+        // for a contact and drag, while a mouse can turn the camera simply
+        // by moving over the scene without holding a button.
+        if (e.pointerType === 'mouse' && e.buttons === 0 && !pts.size) {
+          if (!hover) { hover = p; return; }
+          const from = hover;
+          hover = p;
+          if (Math.hypot(p[0] - from[0], p[1] - from[1]) > .01)
+            on.hover?.({ ...segment(from, p), hover: true, mode: 'look' });
+        } else hover = null;
+        return;
+      }
       moved += Math.hypot(p[0] - old[0], p[1] - old[1]);
       if (pts.size === 1) {
         pts.set(e.pointerId, p);
@@ -243,6 +256,7 @@
       }
     };
     node.addEventListener('pointermove', move);
+    node.addEventListener('pointerleave', () => { if (!pts.size) hover = null; });
     const end = e => {
       const last=pts.get(e.pointerId);
       if(!last)return;
@@ -252,6 +266,7 @@
         if(p[0]!==last[0] || p[1]!==last[1])move(e);
       }
       pts.delete(e.pointerId);
+      if (e.pointerType === 'mouse') hover = at(e);
       if (pts.size) { down=[...pts.values()][0]; session={}; return; }
       node.classList.remove('dragging');
       on.end();

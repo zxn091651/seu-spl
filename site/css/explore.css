@@ -1,6 +1,6 @@
 /* 三维校园：画面铺满，控件靠边，晴空下不压暗 */
 body { overflow: hidden; height: 100vh; height: 100dvh; background: #9fccf6; overscroll-behavior: none; }
-#scene { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
 #scene.dragging { cursor: grabbing; }
 #scene.look { cursor: crosshair; }
 #scene.look.dragging { cursor: move; }
