@@ -311,7 +311,7 @@ body { overflow-x: clip; }
 .thanks-film { margin: 14px 0 12px; font: 900 clamp(26px, 4.2vw, 52px)/1.45 var(--serif); text-wrap: balance; }
 .thanks-film a { color: var(--ink); text-decoration-thickness: 3px; text-underline-offset: .18em; }
 .thanks-film a:hover { color: var(--sky-deep); }
-.thanks-film span { display: inline-block; font-family: var(--latin); font-style: italic; font-weight: 600; font-size: .72em; }
+.thanks-film span { display: inline; font-family: var(--latin); font-style: italic; font-weight: 600; font-size: .72em; text-decoration-line: underline; text-decoration-thickness: 3px; text-underline-offset: .18em; }
 .thanks > p { max-width: 34em; margin-inline: auto; }
 .thanks > p.thanks-film { max-width: 22em; }
 .thanks-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
