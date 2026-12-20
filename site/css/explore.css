@@ -4,6 +4,7 @@ body { overflow: hidden; height: 100vh; height: 100dvh; background: #9fccf6; ove
 #scene.dragging { cursor: grabbing; }
 #scene.look { cursor: crosshair; }
 #scene.look.dragging { cursor: move; }
+body.pointer-locked #scene { cursor: none !important; }
 #scene:focus-visible { outline: 2px solid rgba(255,255,255,.75); outline-offset: -3px; border-radius: 0; }
 
 .labels { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }

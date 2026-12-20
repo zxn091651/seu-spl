@@ -441,6 +441,7 @@
   let stickId = null, walkRequest = 0;
   const walkButton = $('walk'), stick = $('stick'), thumb = $('thumb');
   const touchUI = matchMedia('(pointer: coarse)').matches;
+  let pointerLocked = false, lockDx = 0, lockDy = 0, lockRaf = 0;
   const movementKeys = new Set(['w','s','a','d','arrowup','arrowdown','arrowleft','arrowright','q','e','shift']);
   function clearMotion() {
     walker?.stop();
@@ -567,7 +568,7 @@
   function syncDrag(save=false) {
     const {speed}=dragSettings;
     canvas.classList.toggle('look',view!=='overview');
-    $('drag-caption').textContent='移动鼠标即可转动视线，触屏或拖动也可转动。鸟瞰时拖动地图。';
+    $('drag-caption').textContent='电脑端点击三维画面锁定鼠标，移动鼠标转动视线，按 Esc 释放。触屏设备可拖动转动，鸟瞰时拖动地图。';
     const input=$('drag-speed');
     input.value=String(speed);
     input.style.setProperty('--fill',((speed-.5)/1.5*100)+'%');
@@ -608,6 +609,53 @@
     look.pitch = clamp(look.pitch + dy, -1.25, 1.25);
     nudge();
   }
+  function flushPointerLock() {
+    lockRaf = 0;
+    if (!pointerLocked || (!lockDx && !lockDy)) return;
+    const dx = lockDx, dy = lockDy;
+    lockDx = lockDy = 0;
+    const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+    const center = [w * .5, h * .5];
+    turn({from:center, to:[center[0] + dx, center[1] + dy], start:center,
+      w, h, speed:dragSettings.speed, mode:'look', hover:true, session:{}});
+  }
+  function lockedMouseMove(e) {
+    if (!pointerLocked || document.pointerLockElement !== canvas) return;
+    lockDx += Number(e.movementX) || 0;
+    lockDy += Number(e.movementY) || 0;
+    if (!lockRaf) lockRaf = requestAnimationFrame(flushPointerLock);
+  }
+  function requestLookLock() {
+    if (!ready || touchUI || pointerLocked || typeof canvas.requestPointerLock !== 'function') return;
+    canvas.focus({preventScroll:true});
+    try {
+      const pending = canvas.requestPointerLock();
+      if (pending?.catch) pending.catch(() => {});
+    } catch (_) {
+      /* The browser reports a pointerlockerror event when it rejects this. */
+    }
+  }
+  function syncPointerLock() {
+    const locked = document.pointerLockElement === canvas;
+    pointerLocked = locked;
+    document.body.classList.toggle('pointer-locked', locked);
+    if (locked) {
+      canvas.focus({preventScroll:true});
+      dragging = true;
+      toast('鼠标已锁定，移动鼠标转动视线，按 Esc 释放');
+    } else {
+      lockDx = lockDy = 0;
+      if (lockRaf) { cancelAnimationFrame(lockRaf); lockRaf = 0; }
+      dragging = false;
+      clearMotion();
+    }
+    nudge();
+  }
+  document.addEventListener('mousemove', lockedMouseMove, {passive:true});
+  document.addEventListener('pointerlockchange', syncPointerLock);
+  document.addEventListener('pointerlockerror', () => {
+    if (!pointerLocked) toast('浏览器未允许鼠标锁定，请重新点击三维画面');
+  });
   function zoom(factor,drag) {
     if (!ready && !scene) return;
     if(view==='walk'){walker.zoom(factor);nudge();return;}
@@ -644,6 +692,7 @@
       if (id) { if(view==='walk') walkTo(building(id)); else {select(id);observe(id);} }
     }
   }, $('labels'));
+  canvas.addEventListener('click', requestLookLock);
 
   /* ---------- 控件 ---------- */
   $('views').addEventListener('click', e => {

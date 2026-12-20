@@ -9,7 +9,7 @@
 ## 从梧桐树下出发
 
 - [在中央大道散步](https://seu-spl.xnzheng.cv/explore/?view=walk&spot=grove&rail=0)　WASD 行走、Shift 跑步，按 V 切换人眼视角。触屏用左下摇杆走路，另一只手滑动转头。
-- [走到百年鼎前](https://seu-spl.xnzheng.cv/explore/?view=walk&spot=ding&eye=1&rail=0)　按 T 切换「转动视线」与「拖动景物」，右侧图层按钮可调灵敏度。按 R 显示或隐藏轨道与支撑柱。
+- [走到百年鼎前](https://seu-spl.xnzheng.cv/explore/?view=walk&spot=ding&eye=1&rail=0)　电脑端点击三维画面锁定鼠标，移动鼠标即可无限转动视线，按 Esc 释放后可操作按钮，再次点击画面即可锁定。按 R 显示或隐藏轨道与支撑柱。
 - [翻看路线导览](https://seu-spl.xnzheng.cv/guide/)　从 62 处选景直接走进三维校园，也可边看影片边对照行车地图。
 - [流畅 1080p](https://seu-spl.xnzheng.cv/?quality=smooth#cinema)　有轨原片共 4,032 帧。流畅 1080p 和 720p 由原片转码，保留 16 个章节。
 

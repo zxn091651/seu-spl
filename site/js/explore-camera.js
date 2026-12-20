@@ -200,6 +200,7 @@
     let down, active = false, session = {}, marker = null;
     const at = e => { const r = node.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     const edgeFactor = p => {
+      if (matchMedia('(pointer: fine)').matches) return [0, 0];
       const w=node.clientWidth,h=node.clientHeight;
       const margin=Math.min(96,Math.max(38,Math.min(w,h)*.08));
       return [
@@ -213,6 +214,7 @@
     };
     const edgeFrame = () => {
       edgeRaf=0;
+      if(document.pointerLockElement===node){edge=null;return;}
       if(!edge || pts.size) return;
       const [x,y]=edgeFactor(edge.p);
       if(!x && !y)return;
@@ -245,6 +247,7 @@
     },true);
     labels?.addEventListener('contextmenu',e=>e.preventDefault());
     const move = e => {
+      if(document.pointerLockElement===node) return;
       const old = pts.get(e.pointerId);
       const p = at(e);
       if (!old) {
