@@ -309,6 +309,8 @@
     node.addEventListener('pointercancel', end);
     node.addEventListener('lostpointercapture', end);
     window.addEventListener('blur', () => {
+      hover = null;
+      stopEdge();
       if (!pts.size) return;
       pts.clear(); active = false; lastTap = null; node.classList.remove('dragging'); stopEdge(); on.end();
     });
