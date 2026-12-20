@@ -440,6 +440,7 @@
   /* ---------- 人物步行 ---------- */
   let stickId = null, walkRequest = 0;
   const walkButton = $('walk'), stick = $('stick'), thumb = $('thumb');
+  const touchUI = matchMedia('(pointer: coarse)').matches;
   const movementKeys = new Set(['w','s','a','d','arrowup','arrowdown','arrowleft','arrowright','q','e','shift']);
   function clearMotion() {
     walker?.stop();
@@ -450,15 +451,14 @@
   function footUI() {
     const active = view === 'walk';
     document.body.classList.toggle('on-walk', active);
-    if (active !== !$('walk-bar').hidden) {
-      $('walk-bar').hidden = !active;
-      stick.hidden = !active;
-      if (!active) {
-        clearMotion();
-        clearTimeout(leavesTimer);
-      }
-      dockSize();
+    const wasActive = !$('walk-bar').hidden;
+    $('walk-bar').hidden = !active;
+    stick.hidden = !active || !touchUI;
+    if (!active) {
+      clearMotion();
+      clearTimeout(leavesTimer);
     }
+    if (active !== wasActive) dockSize();
     if (!active || !walker) return;
     $('walk-eye').textContent = walker.first ? '人物视角' : '人眼视角';
     $('run').setAttribute('aria-pressed', String(walker.running));
@@ -562,22 +562,12 @@
   const dragSettings=(()=>{
     let settings;
     try { settings=JSON.parse(localStorage.getItem('wt.explore.drag')); } catch (_) {}
-    const mode=['look','grab'].includes(settings?.mode)?settings.mode:
-      (matchMedia('(pointer:coarse)').matches?'grab':'look');
-    return {mode,speed:Number.isFinite(settings?.speed)?clamp(settings.speed,.5,2):1};
+    return {speed:Number.isFinite(settings?.speed)?clamp(settings.speed,.5,2):1};
   })();
   function syncDrag(save=false) {
-    const {mode,speed}=dragSettings, look=mode==='look';
-    const label=look?'转动视线':'拖动景物';
-    const hint=look?'移动鼠标即可转动视线；向右拖也向右转':'移动鼠标即可转动视线；向右拖，景物向右移';
-    const shortcut=$('drag-toggle');
-    shortcut.hidden=view==='overview';
-    shortcut.querySelector('span').textContent=label;
-    shortcut.title=hint+'。点击切换方向（T）';
-    shortcut.setAttribute('aria-label',label+'，切换为'+(look?'拖动景物':'转动视线'));
-    canvas.classList.toggle('look',look && view!=='overview');
-    $('drag-caption').textContent=hint+'。鸟瞰地图可直接拖动。';
-    $('drag-options').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.drag===mode)));
+    const {speed}=dragSettings;
+    canvas.classList.toggle('look',view!=='overview');
+    $('drag-caption').textContent='移动鼠标即可转动视线，触屏或拖动也可转动。鸟瞰时拖动地图。';
     const input=$('drag-speed');
     input.value=String(speed);
     input.style.setProperty('--fill',((speed-.5)/1.5*100)+'%');
@@ -585,18 +575,6 @@
     $('speed-value').textContent=speed.toFixed(1)+'×';
     if (save) try { localStorage.setItem('wt.explore.drag',JSON.stringify(dragSettings)); } catch (_) {}
   }
-  function flipDrag() {
-    dragSettings.mode=dragSettings.mode==='look'?'grab':'look';
-    syncDrag(true);
-    toast((dragSettings.mode==='look'?'向右拖，视线向右转':'向右拖，景物向右移')+' · '+dragSettings.speed.toFixed(1)+'×');
-  }
-  $('drag-toggle').addEventListener('click',flipDrag);
-  $('drag-options').addEventListener('click',e=>{
-    const b=e.target.closest('[data-drag]');
-    if(!b)return;
-    dragSettings.mode=b.dataset.drag;
-    syncDrag(true);
-  });
   $('drag-speed').addEventListener('input',e=>{
     dragSettings.speed=Number(e.target.value);
     syncDrag(true);
@@ -612,17 +590,10 @@
   function turn(drag) {
     if (drag.session) {
       const current=drag.session.settings??= {...dragSettings};
-      drag.mode=current.mode;
       drag.speed=current.speed;
     }
+    drag.mode='look';
     if (view==='walk') {
-      // In third person the eye orbits the avatar. Pick one depth when
-      // dragging starts, never a synchronous GPU read on every frame.
-      const session=drag.session;
-      if (session && drag.mode==='grab' && !walker.first && !walker.hidden && !scene.slow && !session.anchor) {
-        const depth=scene.pick(...drag.start,true);
-        session.anchor={depth,arm:walker.boom};
-      }
       walker.turn(drag);nudge();return;
     }
     if (view === 'overview') { if (drag.hover) orbit.rotate(drag); else orbit.pan(drag, true); return; }
@@ -802,10 +773,6 @@
       return;
     }
     if (t.matches && t.matches('input[type="search"], #drag-speed, select, textarea')) return;
-    if (key==='t' && ready && view!=='overview') {
-      if (!e.repeat && !dragging) flipDrag();
-      return;
-    }
     if (key === 'g' && ready) {
       if (!e.repeat) setView(view==='walk'?'free':'walk');
       return;

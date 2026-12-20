@@ -195,16 +195,43 @@
   WT.gestures = (node, on, labels) => {
     const pts = new Map();
     let moved = 0, multi = false, started = 0, lastTap = null, panning = false;
-    let hover = null;
+    let hover = null, edge = null, edgeRaf = 0;
     const segment = (from, to) => ({from, to, w: node.clientWidth, h: node.clientHeight});
     let down, active = false, session = {}, marker = null;
     const at = e => { const r = node.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const edgeFactor = p => {
+      const w=node.clientWidth,h=node.clientHeight;
+      const margin=Math.min(96,Math.max(38,Math.min(w,h)*.08));
+      return [
+        p[0]<margin ? -(margin-p[0])/margin : p[0]>w-margin ? (p[0]-w+margin)/margin : 0,
+        p[1]<margin ? -(margin-p[1])/margin : p[1]>h-margin ? (p[1]-h+margin)/margin : 0
+      ];
+    };
+    const stopEdge = () => {
+      edge=null;
+      if(edgeRaf){cancelAnimationFrame(edgeRaf);edgeRaf=0;}
+    };
+    const edgeFrame = () => {
+      edgeRaf=0;
+      if(!edge || pts.size) return;
+      const [x,y]=edgeFactor(edge.p);
+      if(!x && !y)return;
+      const cx=edge.w*.5,cy=edge.h*.5,pixels=4.2;
+      on.hover?.({from:[cx,cy],to:[cx+x*pixels,cy+y*pixels],w:edge.w,h:edge.h,hover:true,edge:true,mode:'look'});
+      edgeRaf=requestAnimationFrame(edgeFrame);
+    };
+    const updateEdge = p => {
+      const w=node.clientWidth,h=node.clientHeight,[x,y]=edgeFactor(p);
+      edge={p,w,h};
+      if((x||y) && !edgeRaf)edgeRaf=requestAnimationFrame(edgeFrame);
+      else if(!x&&!y && edgeRaf){cancelAnimationFrame(edgeRaf);edgeRaf=0;}
+    };
     node.addEventListener('contextmenu', e => e.preventDefault());
     const begin=e=>{
       if (!pts.size) marker=e.target.closest('#labels button');
       if (marker) e.preventDefault();
       node.setPointerCapture(e.pointerId);
-      if (!pts.size) { hover = null; session = {}; down = at(e); active = false; moved = 0; multi = false; started = e.timeStamp; panning = e.button > 0 || e.shiftKey; }
+      if (!pts.size) { stopEdge(); hover = null; session = {}; down = at(e); active = false; moved = 0; multi = false; started = e.timeStamp; panning = e.button > 0 || e.shiftKey; }
       pts.set(e.pointerId, at(e));
       on.start();
     };
@@ -225,12 +252,13 @@
         // for a contact and drag, while a mouse can turn the camera simply
         // by moving over the scene without holding a button.
         if (e.pointerType === 'mouse' && e.buttons === 0 && !pts.size) {
+          updateEdge(p);
           if (!hover) { hover = p; return; }
           const from = hover;
           hover = p;
           if (Math.hypot(p[0] - from[0], p[1] - from[1]) > .01)
             on.hover?.({ ...segment(from, p), hover: true, mode: 'look' });
-        } else hover = null;
+        } else { hover = null; stopEdge(); }
         return;
       }
       moved += Math.hypot(p[0] - old[0], p[1] - old[1]);
@@ -256,7 +284,7 @@
       }
     };
     node.addEventListener('pointermove', move);
-    node.addEventListener('pointerleave', () => { if (!pts.size) hover = null; });
+    node.addEventListener('pointerleave', () => { if (!pts.size) { hover = null; stopEdge(); } });
     const end = e => {
       const last=pts.get(e.pointerId);
       if(!last)return;
@@ -266,7 +294,7 @@
         if(p[0]!==last[0] || p[1]!==last[1])move(e);
       }
       pts.delete(e.pointerId);
-      if (e.pointerType === 'mouse') hover = at(e);
+      if (e.pointerType === 'mouse') { hover = at(e); updateEdge(hover); }
       if (pts.size) { down=[...pts.values()][0]; session={}; return; }
       node.classList.remove('dragging');
       on.end();
@@ -282,7 +310,7 @@
     node.addEventListener('lostpointercapture', end);
     window.addEventListener('blur', () => {
       if (!pts.size) return;
-      pts.clear(); active = false; lastTap = null; node.classList.remove('dragging'); on.end();
+      pts.clear(); active = false; lastTap = null; node.classList.remove('dragging'); stopEdge(); on.end();
     });
     const wheel=e=>{
       e.preventDefault();

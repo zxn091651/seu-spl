@@ -246,6 +246,9 @@ body.on-walk .ride { display: none; }
   .stick { display: block; }
   body.on-walk .minimap { top: 70px; bottom: auto; width: 125px; height: 102px; }
 }
+@media (hover: hover) and (pointer: fine) {
+  .stick { display: none !important; }
+}
 @media (max-width: 700px) {
   .dock-top { justify-content: center; width: 100%; }
   .views button { padding: 0 5px; min-width: 41px; }

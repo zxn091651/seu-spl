@@ -48,12 +48,8 @@
   </nav>
 
   <section class="panel layers" id="layers" aria-label="视角、光照与图层" hidden>
-    <h2>拖动视角</h2>
-    <div class="seg" id="drag-options" role="group" aria-label="拖动方向">
-      <button type="button" data-drag="look" aria-pressed="false">转动视线</button>
-      <button type="button" data-drag="grab" aria-pressed="false">拖动景物</button>
-    </div>
-    <p id="drag-caption"></p>
+    <h2>转动视线</h2>
+    <p id="drag-caption">移动鼠标即可转动视线，触屏或拖动也可转动。鸟瞰时拖动地图。</p>
     <div class="speed-line">
       <label for="drag-speed">灵敏度 <output for="drag-speed" id="speed-value">1.0×</output></label>
       <button type="button" id="speed-reset" title="灵敏度恢复至 1.0 倍">重置</button>
@@ -117,7 +113,7 @@
     </div>
   </section>
 
-  <div id="stick" class="stick" role="group" aria-label="行走摇杆，拖动控制方向。也可使用 WASD 或方向键。" hidden>
+  <div id="stick" class="stick" role="group" aria-label="手机行走摇杆，拖动控制方向。电脑端可使用 WASD 或方向键。" hidden>
     <svg viewBox="0 0 120 120" aria-hidden="true"><path d="m52 18 8-8 8 8m-16 84 8 8 8-8M18 52l-8 8 8 8m84-16 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <i id="thumb"></i>
   </div>
@@ -125,10 +121,6 @@
   <div class="dock">
     <div class="dock-top">
     <button type="button" class="rail-btn" id="rail-toggle" data-need></button>
-    <button type="button" id="drag-toggle" class="rail-btn" aria-keyshortcuts="T" data-need>
-      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg>
-      <span>转动视线</span>
-    </button>
     <div class="seg views" id="views" role="group" aria-label="视角">
       <button type="button" data-view="overview" aria-pressed="false" data-need>鸟瞰</button>
       <button type="button" data-view="free" aria-pressed="true" data-need>自由</button>
@@ -140,7 +132,7 @@
     <section id="walk-bar" class="walk-bar" aria-label="步行控制" hidden>
       <div class="walk-place">
         <b id="walk-location">中央大道</b>
-        <span><span class="num" id="walk-meters">0 m</span><span class="key-tip">　WASD 移动　拖动转头　Shift 跑步</span><span class="pad-tip">　摇杆移动 · 滑动转头</span></span>
+        <span><span class="num" id="walk-meters">0 m</span><span class="key-tip">　WASD 移动　移动鼠标转头　Shift 跑步</span><span class="pad-tip">　摇杆移动 · 滑动转头</span></span>
       </div>
       <button type="button" id="run" aria-pressed="false" title="切换走路与跑步">跑步</button>
       <button type="button" id="walk-eye" title="切换人物与人眼视角（V）">人眼视角</button>
@@ -190,8 +182,8 @@
     <h2 id="help-title">使用说明与资料</h2>
     <button type="button" class="sheet-close" data-close aria-label="关闭"><span data-icon="close"></span></button>
     <dl class="keys">
-      <dt>移动鼠标 / 拖动</dt><dd>桌面上移动鼠标即可转动视线。触屏或按住拖动时，「转动视线」向右拖就向右看，「拖动景物」让抓住的景物随手向右走。鸟瞰时可直接拖动地图，居中观察时绕楼旋转。</dd>
-      <dt><kbd>T</kbd></dt><dd>切换拖动方向。点右侧图层按钮可调灵敏度。步行时按 V 切到人眼，更方便近距离看细节。</dd>
+      <dt>移动鼠标 / 拖动</dt><dd>桌面上移动鼠标即可转动视线，靠近画面边缘时会继续转动。触屏或按住拖动也可转动，鸟瞰时拖动地图，居中观察时绕楼旋转。</dd>
+      <dt>灵敏度</dt><dd>点右侧图层按钮可调整视角灵敏度。步行时按 V 切到人眼，更方便近距离看细节。</dd>
       <dt>右键 / 双指</dt><dd>自由时平移，鸟瞰时右键旋转、双指平移</dd>
       <dt><kbd>G</kbd> 步行</dt><dd>从当前画面附近落地。再按 G 回到自由观察。点目录、建筑卡片或小地图可换起点。</dd>
       <dt><kbd>WASD</kbd></dt><dd>相对镜头前后左右行走。方向键 ↑ ↓ 前后，← → 或 Q E 转向。按住 Shift 跑步。</dd>
