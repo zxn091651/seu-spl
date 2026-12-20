@@ -240,7 +240,7 @@ body.booting .dock, body.booting .minimap { display: none; }
 body.has-card .stick { display: none; }
 #walk-meters { font-variant-numeric: tabular-nums; }
 body.on-walk .ride { display: none; }
-@media (any-pointer: coarse), (max-width: 700px) {
+@media (pointer: coarse), (max-width: 700px) {
   .key-tip { display: none; }
   .pad-tip { display: inline; }
   .stick { display: block; }

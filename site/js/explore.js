@@ -518,7 +518,7 @@
     layers(false);
     viewUI();
     if(document.activeElement!==canvas)document.activeElement?.blur();
-    if (starting)toast(matchMedia('(any-pointer:coarse)').matches?'左手摇杆行走，右手滑动转头':'WASD 移动 · 移动鼠标转头 · Shift 跑步 · V 切换人眼');
+    if (starting)toast(matchMedia('(pointer: coarse)').matches?'左手摇杆行走，右手滑动转头':'WASD 移动 · 移动鼠标转头 · Shift 跑步 · V 切换人眼');
     invalidate();
   }
   function setWalkEye() {
